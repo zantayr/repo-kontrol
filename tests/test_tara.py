@@ -1,4 +1,4 @@
-"""repo-kontrol testleri. İnternet gerektirmez, örnek kodların hiçbiri çalıştırılmaz.
+"""TrapCheck testleri. İnternet gerektirmez, örnek kodların hiçbiri çalıştırılmaz.
 
 Şüpheli örnekler depoda dosya olarak durmaz: her test onları geçici bir klasöre
 yazar, tarar ve siler. Adresler .invalid ile biter (hiçbir zaman açılmaz),

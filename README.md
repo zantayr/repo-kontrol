@@ -1,6 +1,6 @@
-# repo-kontrol
+# TrapCheck
 
-**Check a GitHub repo, AI skill or MCP server before you install it.**
+**Spot the trap before you install.** Checks a GitHub repo, AI skill or MCP server first.
 
 [Türkçe](README.tr.md)
 
@@ -52,7 +52,7 @@ It downloads the repo as a zip file and reads it as text. **It never runs the co
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
-          { "type": "command", "command": "python /path/to/repo-kontrol/hook.py", "timeout": 180 }
+          { "type": "command", "command": "python /path/to/trapcheck/hook.py", "timeout": 180 }
         ]
       }
     ]

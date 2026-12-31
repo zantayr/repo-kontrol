@@ -1,6 +1,6 @@
-# repo-kontrol
+# TrapCheck
 
-**Bir GitHub reposunu, yapay zekâ skill'ini veya MCP sunucusunu kurmadan önce kontrol eder.**
+**Kurmadan önce tuzağı fark et.** Bir GitHub reposunu, yapay zekâ skill'ini veya MCP sunucusunu önce kontrol eder.
 
 [English](README.md)
 

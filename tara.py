@@ -1,4 +1,4 @@
-"""repo-kontrol: GitHub reposunu veya yerel klasörü kurmadan ÖNCE tarar.
+"""TrapCheck: GitHub reposunu veya yerel klasörü kurmadan ÖNCE tarar.
 
 Kullanım:
   python tara.py https://github.com/sahip/repo
@@ -25,7 +25,7 @@ import urllib.request
 import zipfile
 from datetime import datetime, timezone
 
-UA = {"User-Agent": "repo-kontrol/1.0"}
+UA = {"User-Agent": "trapcheck/1.0"}
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 MAX_ZIP = 200 * 1024 * 1024
 MAX_FILE = 2 * 1024 * 1024
@@ -671,7 +671,7 @@ def dis_kurulum_sayfasi(kok, owner, bulgular, ozet):
     if not oalan.startswith(owner.lower() + "."):
         bulgular.append(("ORTA", "dis-kurulum-sayfasi", "README", 0, f"Kurulum düğmesi başka bir hesabın sayfasına gidiyor ({hedef}). Neden kendi sayfası değil? Elle bak.", ""))
     try:
-        req = urllib.request.Request(hedef, headers={"User-Agent": "repo-kontrol"})
+        req = urllib.request.Request(hedef, headers={"User-Agent": "trapcheck"})
         html = urllib.request.urlopen(req, timeout=15).read(400000).decode("utf-8", "replace")
     except Exception as e:
         bulgular.append(("ORTA", "dis-kurulum-sayfasi", "README", 0, f"Kurulum düğmesi repo dışındaki bir sayfaya gidiyor ({hedef}) ve sayfa okunamadı. İndirmeden önce elle bak.", ""))
@@ -731,7 +731,7 @@ def tara(hedef, dis=True):
                 puan, karar = puanla(bulgular)
                 return {"ozet": ozet, "bulgular": bulgular, "puan": puan, "karar": karar}
             o2, r2 = info.get("yonlendirme", f"{owner}/{repo}").split("/")
-            tmp = tempfile.mkdtemp(prefix="repokontrol_")
+            tmp = tempfile.mkdtemp(prefix="trapcheck_")
             kok = indir(o2, r2, info["dal"], tmp)
         kendi = None if yerel else ozet["koken"].get("yonlendirme", f"{owner}/{repo}")
         global KENDI_ALAN
@@ -756,7 +756,7 @@ def tara(hedef, dis=True):
 def rapor(sonuc):
     oz, b = sonuc["ozet"], sonuc["bulgular"]
     simge = {"KURMA": "🔴", "DİKKAT": "🟡", "TEMİZ GÖRÜNÜYOR": "🟢"}[sonuc["karar"]]
-    L = [f"# Repo Kontrol: {oz['hedef']}", oz["tarih"], "",
+    L = [f"# TrapCheck: {oz['hedef']}", oz["tarih"], "",
          f"## {simge} Karar: {sonuc['karar']} (risk puanı {sonuc['puan']}/100)", ""]
     k = oz.get("koken")
     if k:

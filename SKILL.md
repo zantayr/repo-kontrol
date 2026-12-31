@@ -1,9 +1,9 @@
 ---
-name: repo-kontrol
+name: trapcheck
 description: Bir GitHub reposunu, Claude skill'ini, MCP sunucusunu veya eklentiyi kurmadan önce güvenlik taraması yapar. Kullanıcı "şu repoyu tara", "bu güvenli mi", "kurmadan önce kontrol et" dediğinde veya bir repo/skill kurulumu önerilmeden önce kullan.
 ---
 
-# Repo Kontrol
+# TrapCheck
 
 1. Hedefi belirle: GitHub linki, `sahip/repo` ya da yerel klasör yolu.
 2. Bu klasördeki betiği çalıştır: `python tara.py <hedef>`

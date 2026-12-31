@@ -56,7 +56,7 @@ def main():
     try:
         import tara
     except Exception as e:
-        cevap("ask", f"repo-kontrol yuklenemedi ({str(e)[:150]}). Tarama yapilmadan devam edilsin mi?")
+        cevap("ask", f"TrapCheck yuklenemedi ({str(e)[:150]}). Tarama yapilmadan devam edilsin mi?")
     ozetler, en_kotu = [], "TEMİZ GÖRÜNÜYOR"
     sira = {"TEMİZ GÖRÜNÜYOR": 0, "DİKKAT": 1, "KURMA": 2}
     for h in hedefler[:3]:
@@ -64,12 +64,12 @@ def main():
             s = tara.tara(h, dis=False)
             yol = tara.kaydet(s)
         except Exception as e:
-            cevap("ask", f"repo-kontrol: {h} taranamadı ({str(e)[:150]}). Yine de devam etmek istiyor musun?")
+            cevap("ask", f"TrapCheck: {h} taranamadı ({str(e)[:150]}). Yine de devam etmek istiyor musun?")
         ilk = "; ".join(f"{b[0]}: {b[4][:110]}" for b in s["bulgular"][:4])
         ozetler.append(f"{h} → {s['karar']} ({s['puan']}/100). {ilk} Rapor: {yol}")
         if sira[s["karar"]] > sira[en_kotu]:
             en_kotu = s["karar"]
-    metin = "repo-kontrol: " + " | ".join(ozetler)
+    metin = "TrapCheck: " + " | ".join(ozetler)
     if len(hedefler) > 3:
         metin += f" UYARI: komutta {len(hedefler)} repo var, yalnızca ilk 3'ü tarandı. Taranmayanlar: {', '.join(hedefler[3:])}."
     if en_kotu == "KURMA":
